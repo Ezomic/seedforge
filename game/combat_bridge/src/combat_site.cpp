@@ -136,8 +136,8 @@ CombatSite findCombatSite(const ForgedGame& game)
         glm::dvec2 outward = centre - glm::dvec2(game.heightfield.desc().sizeMetres * 0.5);
         outward = glm::length(outward) < 1.0 ? glm::dvec2(1.0, 0.0) : glm::normalize(outward);
         const double edge = radiusOf(settlement);
-        glm::dvec2 post;
-        glm::dvec2 duel;
+        glm::dvec2 post(0.0);
+        glm::dvec2 duel(0.0);
         if (!searchAround(game, buildings, centre, outward, {edge + 10.0, edge + 18.0, edge + 28.0, edge + 40.0, edge + 60.0}, post)
             || !searchAround(game, buildings, post, centre - post, {9.0, 8.0, 10.0, 7.0, 11.0}, duel, post, kDuelClearM)) {
             continue;

@@ -191,7 +191,7 @@ int main(int argc, char** argv)
     if (!ichor::writeBundle(out / "terrain.iscene", ichor::forgeTerrainMaterials(desc.seed))) {
         return 1;
     }
-    if (!pngDir.empty() && !dumpPngs(pngDir, desc.seed, heightfield, rivers)) {
+    if (!pngDir.empty() && !dumpPngs(pngDir, seed, heightfield, rivers)) {
         return 1;
     }
     ichor::logf(ichor::LogLevel::Info, "forged seed {}: {} m at {} m per sample, {}x{} cells of {} m, digest {:016x}",

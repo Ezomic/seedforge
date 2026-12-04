@@ -206,7 +206,7 @@ std::vector<Finding> validateLayout(const Layout& layout)
 
     // States from which a climax can still be reached, found backwards.
     std::vector<std::uint8_t> winning(order.size(), 0);
-    std::deque<std::uint32_t> work;
+    std::deque<std::size_t> work;
     for (std::uint32_t i = 0; i < order.size(); ++i) {
         if (*type[order[i] / keySpace] == m::kClimax) {
             winning[i] = 1;
@@ -215,9 +215,9 @@ std::vector<Finding> validateLayout(const Layout& layout)
     }
     const bool objectiveReachable = !work.empty();
     while (!work.empty()) {
-        const std::uint32_t at = work.front();
+        const std::size_t at = work.front();
         work.pop_front();
-        for (const std::uint32_t from : back[at]) {
+        for (const std::size_t from : back[at]) {
             if (winning[from] == 0) {
                 winning[from] = 1;
                 work.push_back(from);

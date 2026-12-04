@@ -63,7 +63,7 @@ TEST_CASE("codex bytes are fixed and versioned", "[codex_codec]")
 TEST_CASE("codex rejects unknown versions and bad magic", "[codex_codec]")
 {
     const auto bytes = encodeCodex(sample());
-    for (std::uint8_t version : {0, 2, 255}) {
+    for (std::uint8_t version : std::initializer_list<std::uint8_t>{0, 2, 255}) {
         auto changed = bytes;
         changed[4] = version;
         CHECK(decodeCodex(changed).status == CodexDecodeStatus::BadVersion);

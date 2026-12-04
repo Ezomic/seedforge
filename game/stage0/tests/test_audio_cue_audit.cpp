@@ -66,11 +66,6 @@ bool has(const std::vector<CueAuditProblem>& p, CueAuditIssue issue)
     return std::any_of(p.begin(), p.end(), [&](const CueAuditProblem& x) { return x.issue == issue; });
 }
 
-NamedCue named(const char* n, const WavMono16& w)
-{
-    return NamedCue{n, analyzeCue(w), true};
-}
-
 void le(std::vector<std::uint8_t>& v, std::uint32_t x, int bytes)
 {
     for (int i = 0; i < bytes; ++i) v.push_back(static_cast<std::uint8_t>(x >> (8 * i)));

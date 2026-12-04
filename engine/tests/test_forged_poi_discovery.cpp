@@ -12,6 +12,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <filesystem>
 #include <memory>
 
@@ -49,11 +50,10 @@ const ForgedGame& sharedGame()
 
 const PlacedPoi& firstOf(const ForgedGame& game, PlacedPoiKind kind)
 {
-    for (const PlacedPoi& poi : game.pois->all()) {
-        if (poi.kind == kind) return poi;
-    }
-    FAIL("the world has no such place");
-    return game.pois->all().front();
+    const auto& pois = game.pois->all();
+    const auto poi = std::find_if(pois.begin(), pois.end(), [&](const PlacedPoi& p) { return p.kind == kind; });
+    REQUIRE(poi != pois.end());
+    return *poi;
 }
 
 void movePlayer(Scene& scene, double x, double z)

@@ -7,6 +7,8 @@ add_library(ichor_miniaudio
 )
 target_include_directories(ichor_miniaudio PUBLIC ${MINIAUDIO_INCLUDE_DIR})
 target_compile_definitions(ichor_miniaudio PUBLIC MA_NO_ENCODING MA_NO_GENERATION)
+# Third-party implementation: its warnings are not ours to fix, so CI's warnings-as-errors skips it.
+set_target_properties(ichor_miniaudio PROPERTIES COMPILE_WARNING_AS_ERROR OFF)
 
 file(GLOB ichor_audio_sources CONFIGURE_DEPENDS src/*.cpp)
 # miniaudio_impl.cpp belongs to ichor_miniaudio above, not to this library.

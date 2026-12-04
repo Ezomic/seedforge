@@ -121,11 +121,9 @@ double horizontal(const glm::dvec3& a, const glm::dvec3& b) { return std::hypot(
 
 const GreyBoxRoom& boxRoom(const DungeonGreyBox& box, graph::NodeId id)
 {
-    for (const GreyBoxRoom& room : box.rooms) {
-        if (room.id == id) return room;
-    }
-    FAIL("no such room");
-    return box.rooms.front();
+    const auto room = std::find_if(box.rooms.begin(), box.rooms.end(), [&](const GreyBoxRoom& r) { return r.id == id; });
+    REQUIRE(room != box.rooms.end());
+    return *room;
 }
 
 // A spot fit to stand on or to lie at: floor under it, air over it, and well away from every open doorway of its room.

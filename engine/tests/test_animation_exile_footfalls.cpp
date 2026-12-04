@@ -138,8 +138,8 @@ TEST_CASE("footfalls land once per planted foot per cycle at walk, run and dodge
     // 6 m/s is a dodge's pace (CombatConfig::dodgeSpeed); the run clip carries it at its fastest playback.
     for (const Case c : {Case{"walk", 1.4f}, Case{"run", 4.0f}, Case{"run", 6.0f}}) {
         const std::uint32_t id = set.findClip(c.clip);
-        glm::vec3 start;
-        glm::vec3 end;
+        glm::vec3 start(0.0f);
+        glm::vec3 end(0.0f);
         REQUIRE(set.rootTranslation(id, 0.0f, start));
         REQUIRE(set.rootTranslation(id, set.clipDuration(id), end));
         const float travel = std::hypot(end.x - start.x, end.z - start.z) / set.clipDuration(id);

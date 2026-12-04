@@ -384,8 +384,8 @@ TEST_CASE("poi: crowded land relaxes the clearances instead of staying uncovered
     for (int y = 4; y < kSize; y += 8) {
         for (int x = 4; x < kSize; x += 8) {
             Settlement site;
-            site.x = x;
-            site.y = y;
+            site.x = static_cast<std::int16_t>(x);
+            site.y = static_cast<std::int16_t>(y);
             s.sites.push_back(site);
         }
     }

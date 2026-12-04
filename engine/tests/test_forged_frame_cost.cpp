@@ -37,7 +37,6 @@ namespace {
 constexpr int kGrid = 129;
 constexpr int kFrames = 120;
 constexpr std::array<std::uint64_t, 3> kSeeds = {1, 2, 3};
-constexpr double kHour = 12.0;
 
 // The stages a frame is made of, as counts. The order is the order in the budget file.
 constexpr std::array<const char*, 9> kStages = {"terrainDraws", "terrainIndices", "vegetationDraws", "plantInstances", "waterDraws", "instances", "cellsResidentPeak", "cellLoads", "meshesRebuilt"};

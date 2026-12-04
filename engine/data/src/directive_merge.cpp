@@ -74,13 +74,6 @@ const AxiomValue* findValue(const Axiom& axiom, std::string_view block, std::str
     return k == b->second.end() ? nullptr : &k->second;
 }
 
-void addSlot(std::vector<AxiomSlot>& slots, AxiomSlot slot)
-{
-    if (std::find(slots.begin(), slots.end(), slot) == slots.end()) {
-        slots.push_back(slot);
-    }
-}
-
 std::vector<AxiomSlot> inSlotOrder(const std::set<AxiomSlot>& slots)
 {
     return {slots.begin(), slots.end()};

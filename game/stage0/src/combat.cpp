@@ -612,12 +612,12 @@ void Stage0::debugLines(const Scene& scene, std::vector<LineSegment>& out) const
                 const double t = std::clamp(static_cast<double>(brain->stateTicks) / std::max(anchorTuning_.windupTicks, 1), 0.0, 1.0);
                 ring(centre, anchorTuning_.slamRadius * t, glm::vec3(1.0f, 0.2f, 0.1f), 40);
             }
-        } else if (const auto* brain = registry.try_get<ArtilleryBrain>(foeEntity)) {
-            if (brain->artilleryState() == ArtilleryState::Aim) {
-                const double x = brain->aimX;
-                const double z = brain->aimY;
+        } else if (const auto* artillery = registry.try_get<ArtilleryBrain>(foeEntity)) {
+            if (artillery->artilleryState() == ArtilleryState::Aim) {
+                const double x = artillery->aimX;
+                const double z = artillery->aimY;
                 const glm::dvec3 mark(x, groundHeight(x, z, centre.y) + 0.1, z);
-                const double t = std::clamp(static_cast<double>(brain->stateTicks) / std::max(artilleryTuning_.windupTicks, 1), 0.0, 1.0);
+                const double t = std::clamp(static_cast<double>(artillery->stateTicks) / std::max(artilleryTuning_.windupTicks, 1), 0.0, 1.0);
                 ring(mark, artilleryTuning_.blastRadius, glm::vec3(1.0f, 0.15f, 0.15f), 32);
                 ring(mark, artilleryTuning_.blastRadius * t, glm::vec3(1.0f, 0.7f, 0.2f), 32);
                 out.push_back({mark, mark + glm::dvec3(0.0, 12.0, 0.0), glm::vec3(1.0f, 0.3f, 0.2f)});

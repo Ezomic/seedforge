@@ -150,7 +150,6 @@ TEST_CASE("a refused respec changes nothing", "[respec]")
     World w;
     const RespecService& trainer = service(w.services, "trainer");
     const auto unlockDigest = w.unlocks.digest();
-    const auto walletDigest = w.wallet.digest();
 
     SECTION("too poor")
     {

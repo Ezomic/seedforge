@@ -31,9 +31,12 @@ endif()
 add_library(ichor_warnings INTERFACE)
 if(MSVC)
     target_compile_options(ichor_warnings INTERFACE /W4 /permissive- /utf-8)
-    target_compile_definitions(ichor_warnings INTERFACE NOMINMAX WIN32_LEAN_AND_MEAN)
+    # _CRT_SECURE_NO_WARNINGS: the portable fopen/getenv/strncpy calls stay, rather than MSVC-only *_s variants.
+    target_compile_definitions(ichor_warnings INTERFACE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
 else()
-    target_compile_options(ichor_warnings INTERFACE -Wall -Wextra -Wpedantic)
+    # Leaving fields out of an aggregate or designated initializer to zero them is the house style (every Vk*CreateInfo),
+    # so that -Wextra check stays off rather than spelling out each zero.
+    target_compile_options(ichor_warnings INTERFACE -Wall -Wextra -Wpedantic -Wno-missing-field-initializers)
 endif()
 
 # Tracy's macros compile to nothing unless TRACY_ENABLE is defined, which the
