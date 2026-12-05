@@ -23,12 +23,6 @@ std::filesystem::path kitFolder()
     return std::filesystem::path(ICHOR_ART_DIR) / "settlement_kit";
 }
 
-std::string readFile(const std::filesystem::path& file)
-{
-    std::ifstream in(file, std::ios::binary);
-    return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-}
-
 std::string manifestWith(const std::string& extraPieces)
 {
     std::string text = R"({"pieces": [)";

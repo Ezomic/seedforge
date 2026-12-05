@@ -95,11 +95,10 @@ worldforge::ContentManifest oneItem(const std::string& item, const std::string& 
 
 const PlacedPoi& firstNonSettlement(const Fixture& f)
 {
-    for (const PlacedPoi& poi : f.pois.set.all()) {
-        if (poi.kind != PlacedPoiKind::Settlement) return poi;
-    }
-    FAIL("no dungeon or landmark");
-    return f.pois.set.all().front();
+    const auto& pois = f.pois.set.all();
+    const auto poi = std::find_if(pois.begin(), pois.end(), [](const PlacedPoi& p) { return p.kind != PlacedPoiKind::Settlement; });
+    REQUIRE(poi != pois.end());
+    return *poi;
 }
 
 }

@@ -6,14 +6,15 @@ find_package(ozz-animation CONFIG REQUIRED)
 find_path(CGLTF_INCLUDE_DIR cgltf.h REQUIRED)
 
 # Richard Geldreich's bc7enc and rgbcx (MIT or public domain), vendored because no vcpkg port exists. They are
-# third-party code compiled as it came, so they build without the project's warning level.
+# third-party code compiled as it came, so they build without the project's warning level or CI's warnings-as-errors.
 add_library(ichor_bc7enc STATIC
     vendor/bc7enc/bc7enc.c
     vendor/bc7enc/bc7decomp.cpp
     vendor/bc7enc/rgbcx_impl.cpp
 )
-target_include_directories(ichor_bc7enc PUBLIC vendor/bc7enc)
+target_include_directories(ichor_bc7enc SYSTEM PUBLIC vendor/bc7enc)
 target_compile_definitions(ichor_bc7enc PUBLIC RGBCX_USE_SMALLER_TABLES=1)
+set_target_properties(ichor_bc7enc PROPERTIES COMPILE_WARNING_AS_ERROR OFF)
 
 file(GLOB ichor_assets_sources CONFIGURE_DEPENDS src/*.cpp)
 add_library(ichor_assets ${ichor_assets_sources})

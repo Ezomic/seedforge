@@ -35,8 +35,8 @@ void wordsOf(const AxiomValue& value, std::vector<std::string>& out)
     } else if (const auto* list = std::get_if<std::vector<std::string>>(&value)) {
         out.insert(out.end(), list->begin(), list->end());
     } else if (const auto* weights = std::get_if<std::map<std::string, double, std::less<>>>(&value)) {
-        for (const auto& [word, weight] : *weights) {
-            out.push_back(word);
+        for (const auto& [key, weight] : *weights) {
+            out.push_back(key);
         }
     }
 }

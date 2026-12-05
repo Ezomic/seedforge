@@ -139,7 +139,7 @@ TEST_CASE("flipping any byte never produces a state that was not in the history"
     const auto image = *b.log.encode();
     const std::size_t snapshotEnd = snapshotImageSize();
     for (std::size_t at = 0; at < image.size(); ++at) {
-        for (const std::uint8_t mask : {0x01, 0x80, 0xFF}) {
+        for (const std::uint8_t mask : std::initializer_list<std::uint8_t>{0x01, 0x80, 0xFF}) {
             Bytes bad = image;
             bad[at] ^= mask;
             TailLoadResult r;

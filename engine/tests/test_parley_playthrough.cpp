@@ -248,7 +248,7 @@ struct Rig {
         return 0.0;
     }
 
-    const graph::NodeId entryRoom() const
+    graph::NodeId entryRoom() const
     {
         for (const DungeonRoom& room : entry.content().rooms) {
             if (room.type == "entry") return room.id;

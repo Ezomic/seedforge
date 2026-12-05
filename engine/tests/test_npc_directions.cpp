@@ -275,7 +275,7 @@ TEST_CASE("hostile input is rejected without crashing", "[npc_directions]")
 
     SECTION("bad npc id")
     {
-        for (const std::string id : {std::string(), std::string("has space"), std::string(200, 'a'), std::string("a\0b", 3)}) {
+        for (const std::string& id : {std::string(), std::string("has space"), std::string(200, 'a'), std::string("a\0b", 3)}) {
             auto npc = localNpc();
             npc.npcId = id;
             const auto d = giveDirection(npc, target, 1);

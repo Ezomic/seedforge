@@ -52,7 +52,7 @@ TEST_CASE("each prompt names the same keys as the F1 card", "[first_prompts]")
     card.open = true;
     const std::vector<std::string> lines = controlsOverlayLines(card);
     const KeyBindings bindings;
-    for (const std::string keys : {moveKeysText(bindings), attackKeysText(bindings), blockKeysText(bindings), dodgeKeysText(bindings)}) {
+    for (const std::string& keys : {moveKeysText(bindings), attackKeysText(bindings), blockKeysText(bindings), dodgeKeysText(bindings)}) {
         INFO(keys);
         CHECK(std::ranges::any_of(lines, [&](const std::string& line) { return line.starts_with(keys); }));
     }

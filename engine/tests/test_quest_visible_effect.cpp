@@ -55,7 +55,7 @@ TEST_CASE("effects on the same number cancel before judging", "[quest][visible]"
 
 TEST_CASE("bad targets and deltas are rejected with the index", "[quest][visible]")
 {
-    for (const std::string bad : {std::string(), std::string("League"), std::string("a b"), std::string("x\0y", 3), std::string(129, 'a'), std::string("\xff")}) {
+    for (const std::string& bad : {std::string(), std::string("League"), std::string("a b"), std::string("x\0y", 3), std::string(129, 'a'), std::string("\xff")}) {
         const auto report = checkVisibleNumber({fx(VisibleMetric::Territory, "ok", 1), fx(VisibleMetric::Territory, bad, 1)});
         CHECK(report.verdict == VisibleNumberVerdict::InvalidEffect);
         CHECK(report.badIndex == 1);

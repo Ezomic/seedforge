@@ -200,7 +200,7 @@ TEST_CASE("the player is drawn on the terrain, faces the way it walks and keeps 
     double clock = 0.0;
     // Walking toward +X for a second: the body swings to face +X and the drawn feet sit on the terrain, not the capsule.
     glm::dvec3 feet(0.0, 10.25, 0.0);
-    glm::dvec3 drawn;
+    glm::dvec3 drawn(0.0);
     for (int i = 0; i < 60; ++i) {
         const glm::dvec3 next = feet + glm::dvec3(3.0 * kTick, 0.0, 0.0);
         drawn = avatar.appendPlayer(feet, next, 1.0, kTick, clock, 10.0, view);

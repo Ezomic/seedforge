@@ -53,7 +53,7 @@ struct Point {
     double z;
 };
 
-Point cellPoint(const worldforge::RoadMap& map, const WorldDesc& desc, std::uint32_t cell)
+Point cellPoint(const worldforge::RoadMap&, const WorldDesc& desc, std::uint32_t cell)
 {
     const double size = static_cast<double>(desc.sizeMetres) / (kGrid - 1);
     return {static_cast<double>(cell % kGrid) * size, static_cast<double>(cell / kGrid) * size};

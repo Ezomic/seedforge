@@ -88,11 +88,10 @@ const Content& shared()
 
 const PlacedPoi& firstDungeon(const ForgedGame& game)
 {
-    for (const PlacedPoi& poi : game.pois->all()) {
-        if (poi.kind == PlacedPoiKind::Dungeon) return poi;
-    }
-    FAIL("the world has no dungeon");
-    return game.pois->all().front();
+    const auto& pois = game.pois->all();
+    const auto poi = std::find_if(pois.begin(), pois.end(), [](const PlacedPoi& p) { return p.kind == PlacedPoiKind::Dungeon; });
+    REQUIRE(poi != pois.end());
+    return *poi;
 }
 
 // ---- driving a scene ----------------------------------------------------------------------------------------------
